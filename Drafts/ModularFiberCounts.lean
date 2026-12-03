@@ -53,7 +53,9 @@ def squareRootRepEquiv (m : Nat) [NeZero m] (s : (ZMod m)ˣ) :
   refine ((unitRepEquiv m).subtypeEquiv
     (p := fun u => u*u=s)
     (q := fun a => (a.val.val*a.val.val)%m=(s : ZMod m).val) ?_).trans
-      (Equiv.subtypeSubtypeEquivSubtypeInter _ _)
+      (Equiv.subtypeSubtypeEquivSubtypeInter
+        (fun a : Fin m => Nat.Coprime a.val m)
+        (fun a : Fin m => (a.val*a.val)%m=(s : ZMod m).val))
   intro u
   change u*u=s ↔ ((u : ZMod m).val*(u : ZMod m).val)%m=(s : ZMod m).val
   constructor
