@@ -8,7 +8,7 @@ facts or elementary consequences; no novelty claim is made.
 
 ## PHI-001 – Ordered unit multiplication fibers
 **Mathematical status:** elementary proof reviewed.
-**Lean status:** pending actual kernel check.
+**Lean status:** checked by `ProjectPhi.orderedFiber_card` at commit `974b9fa1c207d92c0334c221d91afaf23a499b35` ([CI run 1](https://github.com/Waschtl904/project-phi/actions/runs/47084356042)); axiom report: propext, Classical.choice, Quot.sound; no sorryAx or custom axioms.
 
 For any finite group G, each fixed s in G admits exactly |G| ordered
 solutions (a,b) of ab=s with a,b in G. The map a ↦ (a,a⁻¹s) is a bijection.
@@ -72,9 +72,9 @@ this register does not reproduce its notes or notebooks.
 
 ## Next acceptance gates
 
-1. Pin compatible Lean and Mathlib versions and actually check the initial
-   drafts, with no sorryAx or unproved custom axioms.
-2. Prove PHI-001 and PHI-002 generally; reproduce PHI-003 independently.
+1. Initial Lean and Mathlib versions are pinned; CI run 1 checked the initial
+   drafts. Retain the committed lockfile and recheck each changed revision.
+2. Formalize PHI-002 and PHI-003; PHI-001 already has a general Lean proof.
 3. Revisit the earlier candidate-list lower bound only with its original
    quantifiers, input family, and cost model recorded.
 4. Keep finite modular identities separate from integer search and from
