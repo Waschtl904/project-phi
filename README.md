@@ -26,11 +26,11 @@ Which mathematical information is retained by modular and geometric representati
 
 ## Initial milestones
 
-- [ ] Define factor relations and distinguish decision from verification and search.
+- [x] Define the basic factor relation and compositeness; decision, verification and search remain distinct design tasks.
 - [ ] Establish an unambiguous linear-length binary pair encoding.
-- [ ] Formalize the admissible residue classes modulo 30.
+- [x] Formalize the finite admissible-residue classification modulo 30 (the bridge to arbitrary primes remains open).
 - [ ] Establish modular identities and their mathematical scope.
-- [ ] Fix reproducible Lean/Mathlib versions and verify the foundational modules.
+- [x] Pin Lean/Mathlib and record the first successful foundational build; see BOOTSTRAP.md.
 - [ ] Review earlier candidate-list results with all assumptions explicitly stated.
 
 ## Verification policy
@@ -39,4 +39,4 @@ No `sorry` or unproved custom axioms in accepted modules. Every accepted formal 
 
 ## Status
 
-Research initialization. The previous repository [pnp-fresh](https://github.com/Waschtl904/pnp-fresh) is separate and remains unchanged. Initial definitions and proof targets are documented in [FOUNDATIONS.md](FOUNDATIONS.md). They are not yet kernel-verified.
+Research initialization. The previous pnp-fresh repository is preserved as a separate private archive. Initial definitions and proof targets are documented in [FOUNDATIONS.md](FOUNDATIONS.md). See [BOOTSTRAP.md](BOOTSTRAP.md) for the scope of the successful first kernel check, and [Research/CLAIMS.md](Research/CLAIMS.md) for individual claims and their status.
