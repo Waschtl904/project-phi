@@ -10,6 +10,6 @@ def encodePair (x y : Bits) : Bits :=
 theorem encodePair_length (x y : Bits) :
     (encodePair x y).length = 2 * x.length + y.length + 1 := by
   simp [encodePair]
-  <;> omega
+  omega
 
 end ProjectPhi
