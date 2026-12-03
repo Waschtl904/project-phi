@@ -29,11 +29,13 @@ Consequently the number U(s) of unordered pairs (allowing a=b) satisfies
 Lean selects the unique representative with the smaller arbitrary finite rank; the count is independent of the chosen rank.
 
 The abelian assumption ensures the swap preserves the target. The
-claim is only about residue pairs, not actual integer factors.
+claim is only about residue pairs, not actual integer factors. In particular,
+counts of unordered residue pairs are not probabilities of natural integer
+factorizations; equal residue factors need not denote equal integers.
 
 ## PHI-003 – Modulo 30 and 360
 **Mathematical status:** exact finite enumeration independently checked
-for both moduli. **Lean status:** pending.
+for both moduli. **Lean status:** checked at commit `038e98108234127e33a9fa8894bdc8b1e7db683a` ([CI run](https://github.com/Waschtl904/project-phi/actions/runs/47089521691)). `unitReps30`, `unitReps360`, `roots30` and `roots360` cover exact finite arithmetic, while `unitRepEquiv` and `squareRootRepEquiv` transport it to the unit groups of ZMod. `ordered30`, `ordered360`, `unordered30`, and `unordered360` certify the counts for **every** unit target. No sorryAx, native evaluation axiom, or custom axioms were reported.
 
 | Modulus | Units | Square targets | Roots per square target | Unordered pairs at square target | At other unit targets |
 |---|---:|---|---:|---:|---:|
@@ -75,7 +77,7 @@ this register does not reproduce its notes or notebooks.
 
 1. Initial Lean and Mathlib versions are pinned; CI run 1 checked the initial
    drafts. Retain the committed lockfile and recheck each changed revision.
-2. PHI-001 and PHI-002 have general Lean proofs; formalize and verify PHI-003.
+2. PHI-001, PHI-002 and PHI-003 are kernel-checked. Next formalize PHI-004 and the general power-map fiber identity, with the Atlas power images as exact reference data.
 3. Revisit the earlier candidate-list lower bound only with its original
    quantifiers, input family, and cost model recorded.
 4. Keep finite modular identities separate from integer search and from
