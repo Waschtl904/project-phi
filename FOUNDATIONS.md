@@ -53,4 +53,4 @@ https://doi.org/10.4007/annals.2004.160.781
 4. Complexity claims supported by an explicit computation and cost model.
 5. Separate status for mathematical review and formal verification.
 
-Initial Lean drafts are isolated under Drafts/. They are not compiled or accepted.
+Initial Lean modules remain under Drafts/. Their first successful compilation and axiom audit are documented in BOOTSTRAP.md; no complexity theorem or broader research claim is accepted merely because these modules compile.
