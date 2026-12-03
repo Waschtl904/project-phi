@@ -19,13 +19,14 @@ of M360-027.
 
 ## PHI-002 – Unordered unit multiplication fibers
 **Mathematical status:** elementary proof reviewed.
-**Lean status:** pending.
+**Lean status:** checked at commit `67fd231fcd981992de4adcc22dee595bff70abd7` ([CI run](https://github.com/Waschtl904/project-phi/actions/runs/47088526365)). `unorderedFiber_unique` proves unique representatives for each swap orbit; `unorderedFiber_card` proves the doubled identity, with no sorryAx or custom axioms.
 
 For a finite abelian group G and s in G let R(s)=#{a in G : a²=s}.
 The involution swapping (a,b) preserves the product fiber. Its fixed
 points are precisely (a,a) with a²=s; all remaining orbits have size 2.
-Consequently the number of unordered pairs (allowing a=b) is
-(|G| + R(s))/2.
+Consequently the number U(s) of unordered pairs (allowing a=b) satisfies
+2 U(s) = |G| + R(s), or equivalently U(s)=(|G|+R(s))/2.
+Lean selects the unique representative with the smaller arbitrary finite rank; the count is independent of the chosen rank.
 
 The abelian assumption ensures the swap preserves the target. The
 claim is only about residue pairs, not actual integer factors.
@@ -74,7 +75,7 @@ this register does not reproduce its notes or notebooks.
 
 1. Initial Lean and Mathlib versions are pinned; CI run 1 checked the initial
    drafts. Retain the committed lockfile and recheck each changed revision.
-2. Formalize PHI-002 and PHI-003; PHI-001 already has a general Lean proof.
+2. PHI-001 and PHI-002 have general Lean proofs; formalize and verify PHI-003.
 3. Revisit the earlier candidate-list lower bound only with its original
    quantifiers, input family, and cost model recorded.
 4. Keep finite modular identities separate from integer search and from
