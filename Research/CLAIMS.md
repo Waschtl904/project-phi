@@ -48,12 +48,27 @@ pairs and all pairs with first representative ≤ second representative.
 For every target the identity 2·unordered = ordered + roots held.
 
 ## PHI-004 – Limits of a fixed projection
-**Mathematical status:** elementary counterexample verified.
-**Lean status:** pending.
 
-A statistic depending only on N mod 30 cannot distinguish 31 (prime)
-from 91 (composite). This example does not exclude algorithms that also
-use other information or moduli. See Research/ResidueModelLimits.md.
+The prime 31 and the composite 91 both leave remainder 1 modulo 30.
+Knowing the bit length distinguishes these two inputs. The prime 107 and
+the composite 77 still agree after adding this information. Both have seven
+bits and leave remainder 17 modulo 30.
+
+For every fixed finite set of moduli at least 2, there is a threshold
+depending on that set. At **every** bit length from that threshold onward,
+some prime and some composite of that length have equal residues for all
+the chosen moduli simultaneously. No single threshold works for every set.
+
+For the two moduli 90 and 128 together the exact threshold is **14 bits**.
+The [proof and examples](ResidueModelLimits.md#bit-length-and-a-fixed-set-of-moduli)
+explain both directions and the limits of this observation model.
+
+**Lean status.** Checked locally in
+[`Drafts/FixedResidues.lean`](../Drafts/FixedResidues.lean) with Lean 4.24.0
+and the pinned Mathlib revision. The namespace `ProjectPhi.PHI004` contains
+`original_phi004`, `phi004_seven_bits`, `finite_moduli`,
+`no_uniform_threshold` and `simultaneous_90_128_iff`. The project entry
+point prints the axiom dependencies of all nine public theorems in the module.
 
 ## Source bindings
 
@@ -77,7 +92,8 @@ this register does not reproduce its notes or notebooks.
 
 1. Initial Lean and Mathlib versions are pinned; CI run 1 checked the initial
    drafts. Retain the committed lockfile and recheck each changed revision.
-2. PHI-001, PHI-002 and PHI-003 are kernel-checked. Next formalize PHI-004 and the general power-map fiber identity, with the Atlas power images as exact reference data.
+2. Review the PHI-004 check on the proposed revision. The general power-map
+   fiber identity remains open, with the Atlas power images as exact reference data.
 3. Revisit the earlier candidate-list lower bound only with its original
    quantifiers, input family, and cost model recorded.
 4. Keep finite modular identities separate from integer search and from

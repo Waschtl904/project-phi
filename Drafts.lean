@@ -4,6 +4,7 @@ import Drafts.Mod30
 import Drafts.ResidueFibers
 import Drafts.UnorderedFibers
 import Drafts.ModularFiberCounts
+import Drafts.FixedResidues
 
 #print axioms ProjectPhi.factor_implies_composite
 #print axioms ProjectPhi.not_composite_no_factor
@@ -31,3 +32,13 @@ import Drafts.ModularFiberCounts
 #print axioms ProjectPhi.ordered360
 #print axioms ProjectPhi.unordered30
 #print axioms ProjectPhi.unordered360
+
+#print axioms ProjectPhi.PHI004.original_phi004
+#print axioms ProjectPhi.PHI004.size_interval
+#print axioms ProjectPhi.PHI004.phi004_seven_bits
+#print axioms ProjectPhi.PHI004.eq_of_large_modulus
+#print axioms ProjectPhi.PHI004.residue_with_factor
+#print axioms ProjectPhi.PHI004.simultaneous_pair_of_common_multiple
+#print axioms ProjectPhi.PHI004.finite_moduli
+#print axioms ProjectPhi.PHI004.no_uniform_threshold
+#print axioms ProjectPhi.PHI004.simultaneous_90_128_iff
